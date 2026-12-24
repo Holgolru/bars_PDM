@@ -1,0 +1,7 @@
+# Единые окончания строк для Windows и Linux
+* text=auto
+*.sh text eol=lf
+*.sql text eol=lf
+Dockerfile text eol=lf
+*.Dockerfile text eol=lf
+*.bat text eol=crlf

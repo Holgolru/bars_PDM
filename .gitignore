@@ -1,0 +1,25 @@
+# Сборка
+build/
+out/
+cmake-build-*/
+CMakeUserPresets.json
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
+
+# Редакторы и IDE
+.vscode/
+.idea/
+*.user
+*.autosave
+
+# Прочее
+*.log
+.DS_Store
+Thumbs.db
+
+# Локальные настройки и секреты
+.env
+
+# Сторонние библиотеки
+third_party/

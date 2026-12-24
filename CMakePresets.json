@@ -1,0 +1,54 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}"
+    },
+    {
+      "name": "linux-server",
+      "displayName": "Linux сервер",
+      "inherits": "base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PDM_BUILD_SERVER": "ON",
+        "PDM_BUILD_CLIENT": "OFF"
+      }
+    },
+    {
+      "name": "windows-client",
+      "displayName": "Windows клиент",
+      "inherits": "base",
+      "generator": "MinGW Makefiles",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PDM_BUILD_SERVER": "OFF",
+        "PDM_BUILD_CLIENT": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "linux-server", "configurePreset": "linux-server" },
+    { "name": "windows-client", "configurePreset": "windows-client" }
+  ],
+  "testPresets": [
+    {
+      "name": "linux-server",
+      "configurePreset": "linux-server",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "windows-client",
+      "configurePreset": "windows-client",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}
